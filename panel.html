@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+        <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+    <title>Panel Admin </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./1010066.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.35;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.15), rgba(0, 0, 0, 0.6));
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .login-card {
+            background: rgba(10, 10, 20, 0.048);
+            backdrop-filter: blur(16px);
+            border-radius: 40px;
+            max-width: 380px;
+            width: 100%;
+            padding: 2rem 1.8rem;
+            text-align: center;
+        }
+
+        .user-icon {
+            font-size: 4rem;
+            color: #0ff;
+            text-shadow: 0 0 12px cyan, 0 0 6px magenta;
+            margin-bottom: 1rem;
+        }
+
+        .input-group-custom {
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 60px;
+            margin-bottom: 1rem;
+        }
+
+        .input-group-custom:focus-within {
+            border-color: rgba(255, 0, 255, 0.664);
+            box-shadow: 0 0 7px rgba(255, 0, 255, 0.644);
+        }
+
+        .input-group-custom input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 500;
+            outline: none;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+
+        .input-group-custom input::placeholder {
+            color: rgba(180, 220, 255, 0.7);
+            font-size: 0.9rem;
+            letter-spacing: normal;
+        }
+
+        .login-card button {
+            background: linear-gradient(120deg, #0ff, #f0f);
+            border: none;
+            border-radius: 60px;
+            padding: 0.7rem 1rem;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            color: #000;
+            width: 100%;
+            transition: all 0.15s;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #0a0a2a, 0 0 12px cyan;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+        }
+
+        .login-card button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0a0a2a, 0 0 15px magenta;
+        }
+
+        .login-card button:hover {
+            background: linear-gradient(120deg, #f0f, #0ff);
+            letter-spacing: 1.5px;
+            box-shadow: 0 4px 0 #0a0a2a, 0 0 18px #f0f;
+            color: white;
+        }
+
+        .error-msg {
+            color: #ff6699;
+            font-weight: 600;
+            text-shadow: 0 0 4px #ff0066;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .panel-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            margin-top: -30%;
+        }
+
+        .panel-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: #1511A0;
+            padding: 1.2rem 2rem;
+            color: white;
+        }
+
+        .panel-header h2 {
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+        }
+
+        .btn-clear {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-clear:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .table-custom thead th {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 700;
+            padding: 0.8rem 0.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .table-custom tbody td {
+            border: 1px solid #e2e8f0;
+            padding: 0.7rem 0.5rem;
+            background: white;
+        }
+
+        .table-custom tbody tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge {
+            font-weight: 600;
+            padding: 0.3rem 0.6rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .badge-pending { background: #ffc107; color: #000; }
+        .badge-approved { background: #28a745; color: #fff; }
+        .badge-reject_doc, .badge-reject_user, .badge-password-reject, .badge-sms-reject { background: #dc3545; color: #fff; }
+        .badge-password-pending, .badge-sms-pending { background: #fd7e14; color: #fff; }
+        .badge-password-approved, .badge-sms-approved { background: #198754; color: #fff; }
+
+        .code-box {
+            font-family: monospace;
+            background: #eef2ff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .btn-sm-custom {
+            font-size: 0.65rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-success-custom { background: #28a745; color: white; }
+        .btn-danger-custom { background: #dc3545; color: white; }
+        .btn-warning-custom { background: #ffc107; color: #000; }
+        .btn-info-custom { background: #17a2b8; color: white; }
+        .btn-secondary-custom { background: #6c757d; color: white; }
+
+        @media (max-width: 768px) {
+            .login-card { max-width: 320px; padding: 1.5rem; }
+            .user-icon { font-size: 3rem; }
+            .table-custom thead th, .table-custom tbody td { padding: 0.4rem 0.3rem; font-size: 0.7rem; }
+            .btn-sm-custom { font-size: 0.55rem; padding: 0.2rem 0.4rem; }
+        }
+
+        .panel-container button,
+        .panel-container .btn-sm-custom,
+        .panel-container .approve-doc,
+        .panel-container .reject-doc,
+        .panel-container .reject-user,
+        .panel-container .approve-pass,
+        .panel-container .reject-pass,
+        .panel-container .generate-sms,
+        .panel-container .approve-sms,
+        .panel-container .reject-sms,
+        .panel-container .delete-entry {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div id="pinContainer" class="login-card">
+    <div class="user-icon">
+        <i class="bi bi-person-circle"></i>
+    </div>
+    <div class="input-group-custom">
+        <input type="password" id="pinInput" placeholder="PIN" inputmode="numeric" autocomplete="off">
+    </div>
+    <button style="font-size: 80%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" id="pinBtn">CONTINUAR</button>
+    <div id="pinError" class="error-msg"></div>
+</div>
+
+<div id="panelContainer" class="panel-container" style="display: none;">
+    <div class="panel-card">
+        <div class="panel-header">
+            <h2><i class="bi bi-shield-lock-fill"></i> Panel de Verificación</h2>
+            <p>Gestión de solicitudes (documento, contraseña, SMS) – IP del usuario</p>
+            <div class="text-end mt-2">
+                <button id="clearAllBtn" class="btn-clear"><i class="bi bi-trash3"></i> Limpiar todo</button>
+                <button id="logoutBtn" class="btn-clear ms-2"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+            </div>
+        </div>
+        <div class="panel-body" style="padding: 1rem; overflow-x: auto;">
+            <table class="table-custom">
+                <thead>
+                    <tr><th>IP</th><th>Documento</th><th>Usuario</th><th>Estado Doc</th><th>Contraseña</th><th>Estado Pass</th><th>Código SMS (admin)</th><th>Código ingresado</th><th>Estado SMS</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="historyTableBody"><tr><td colspan="10" class="text-center">Cargando...<\/td></tr></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const CORRECT_PIN = String.fromCharCode(56, 48, 56, 48, 56, 48);
+
+    const pinContainer = document.getElementById('pinContainer');
+    const panelContainer = document.getElementById('panelContainer');
+    const pinError = document.getElementById('pinError');
+    const pinBtn = document.getElementById('pinBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function showPanel() {
+        pinContainer.style.display = 'none';
+        panelContainer.style.display = 'block';
+        loadHistory();
+        if (window.pollingInterval) clearInterval(window.pollingInterval);
+        window.pollingInterval = setInterval(() => {
+            if (panelContainer.style.display === 'block') loadHistory();
+        }, 3000);
+    }
+
+    function logout() {
+        pinContainer.style.display = 'block';
+        panelContainer.style.display = 'none';
+        if (window.pollingInterval) clearInterval(window.pollingInterval);
+        document.getElementById('pinInput').value = '';
+    }
+
+    pinBtn.addEventListener('click', () => {
+        const entered = document.getElementById('pinInput').value.trim();
+        if (entered === CORRECT_PIN) {
+            pinError.innerText = '';
+            showPanel();
+        } else {
+            pinError.innerText = '❌ PIN incorrecto. Acceso denegado.';
+            document.getElementById('pinInput').value = '';
+            document.getElementById('pinInput').focus();
+        }
+    });
+
+    document.getElementById('pinInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') pinBtn.click();
+    });
+
+    if (logoutBtn) logoutBtn.addEventListener('click', logout);
+
+    function generateSmsCode() { return Math.floor(100000 + Math.random() * 900000).toString(); }
+
+    function loadHistory() {
+        const history = JSON.parse(localStorage.getItem('loginHistory')) || [];
+        const tbody = document.getElementById('historyTableBody');
+        if (!history.length) {
+            tbody.innerHTML = '<tr><td colspan="10" class="text-center">📭 No hay solicitudes registradas<\/td></tr>';
+            return;
+        }
+        history.sort((a,b) => b.timestamp - a.timestamp);
+        tbody.innerHTML = '';
+        history.forEach(entry => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerHTML = `<span class="fw-bold">${entry.ip || 'IP?'}</span>`;
+            row.insertCell(1).innerHTML = `<span class="fw-bold">${entry.tipoDoc}</span> ${entry.documento}`;
+            row.insertCell(2).innerText = entry.usuario;
+            let statusDoc = '', classDoc = '';
+            switch(entry.status){
+                case 'pending': statusDoc='Pendiente'; classDoc='badge-pending'; break;
+                case 'approved': statusDoc='Aprobado'; classDoc='badge-approved'; break;
+                case 'reject_doc': statusDoc='Doc incorrecto'; classDoc='badge-reject_doc'; break;
+                case 'reject_user': statusDoc='User incorrecto'; classDoc='badge-reject_user'; break;
+                default: statusDoc=entry.status; classDoc='bg-secondary';
+            }
+            row.insertCell(3).innerHTML = `<span class="badge ${classDoc}">${statusDoc}</span>`;
+            let passText = entry.password ? `<span class="fw-bold">${entry.password}</span>` : '<span class="text-muted">No enviada</span>';
+            row.insertCell(4).innerHTML = passText;
+            let passStatus = '';
+            if (entry.passwordStatus === 'pending') passStatus = '<span class="badge badge-password-pending">Pendiente</span>';
+            else if (entry.passwordStatus === 'approved') passStatus = '<span class="badge badge-password-approved">Aprobada</span>';
+            else if (entry.passwordStatus === 'reject') passStatus = '<span class="badge badge-password-reject">Rechazada</span>';
+            else passStatus = '<span class="text-muted">-</span>';
+            row.insertCell(5).innerHTML = passStatus;
+            let adminCode = entry.adminSmsCode || '';
+            row.insertCell(6).innerHTML = adminCode ? `<span class="code-box">${adminCode}</span>` : '<span class="text-muted">No generado</span>';
+            let userCode = entry.smsCode || '';
+            row.insertCell(7).innerHTML = userCode ? `<span class="code-box">${userCode}</span>` : '<span class="text-muted">-</span>';
+            let smsStatus = '';
+            if (entry.smsStatus === 'pending') smsStatus = '<span class="badge badge-sms-pending">Pendiente</span>';
+            else if (entry.smsStatus === 'approved') smsStatus = '<span class="badge badge-sms-approved">Aprobado</span>';
+            else if (entry.smsStatus === 'reject') smsStatus = '<span class="badge badge-sms-reject">Rechazado</span>';
+            else smsStatus = '<span class="text-muted">-</span>';
+            row.insertCell(8).innerHTML = smsStatus;
+            const actionsCell = row.insertCell(9);
+            actionsCell.className = 'action-buttons';
+            let btns = '';
+            if (entry.status === 'pending') {
+                btns += `<button class="btn btn-sm-custom btn-success-custom approve-doc" data-id="${entry.id}"><i class="bi bi-check-lg"></i> Aprobar Doc</button>
+                         <button class="btn btn-sm-custom btn-danger-custom reject-doc" data-id="${entry.id}"><i class="bi bi-x-lg"></i> Doc incorrecto</button>
+                         <button class="btn btn-sm-custom btn-warning-custom reject-user" data-id="${entry.id}"><i class="bi bi-person-x"></i> User incorrecto</button>`;
+            }
+            if (entry.password && entry.passwordStatus === 'pending') {
+                btns += `<button class="btn btn-sm-custom btn-success-custom approve-pass" data-id="${entry.id}"><i class="bi bi-unlock"></i> Aprobar Pass</button>
+                         <button class="btn btn-sm-custom btn-danger-custom reject-pass" data-id="${entry.id}"><i class="bi bi-lock"></i> Pass incorrecta</button>`;
+            }
+            if (entry.passwordStatus === 'approved') {
+                btns += `<button class="btn btn-sm-custom btn-info-custom generate-sms" data-id="${entry.id}"><i class="bi bi-envelope-paper"></i> Generar SMS</button>`;
+                if (entry.smsCode && entry.smsStatus === 'pending') {
+                    btns += `<button class="btn btn-sm-custom btn-success-custom approve-sms" data-id="${entry.id}"><i class="bi bi-check-circle"></i> Aprobar SMS</button>
+                             <button class="btn btn-sm-custom btn-danger-custom reject-sms" data-id="${entry.id}"><i class="bi bi-x-circle"></i> SMS incorrecto</button>`;
+                }
+            }
+            btns += `<button class="btn btn-sm-custom btn-secondary-custom delete-entry" data-id="${entry.id}"><i class="bi bi-trash"></i> Eliminar</button>`;
+            actionsCell.innerHTML = btns;
+        });
+        attachEvents();
+    }
+
+    function attachEvents() {
+        document.querySelectorAll('.approve-doc').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'doc', 'approved')));
+        document.querySelectorAll('.reject-doc').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'doc', 'reject_doc')));
+        document.querySelectorAll('.reject-user').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'doc', 'reject_user')));
+        document.querySelectorAll('.approve-pass').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'pass', 'approved')));
+        document.querySelectorAll('.reject-pass').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'pass', 'reject')));
+        document.querySelectorAll('.generate-sms').forEach(btn => btn.addEventListener('click', () => generateAndStoreSms(btn.dataset.id)));
+        document.querySelectorAll('.approve-sms').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'sms', 'approved')));
+        document.querySelectorAll('.reject-sms').forEach(btn => btn.addEventListener('click', () => sendResponse(btn.dataset.id, 'sms', 'reject')));
+        document.querySelectorAll('.delete-entry').forEach(btn => btn.addEventListener('click', () => deleteEntry(btn.dataset.id)));
+        
+        const requests = Object.keys(localStorage).filter(k => k.startsWith('adminRequest_'));
+        requests.forEach(reqKey => {
+            const req = JSON.parse(localStorage.getItem(reqKey));
+            if (req.action === 'request_new_sms') { generateAndStoreSms(req.pendingId); localStorage.removeItem(reqKey); }
+        });
+    }
+
+    function generateAndStoreSms(pendingId) {
+        const newCode = Math.floor(100000 + Math.random() * 900000).toString();
+        const history = JSON.parse(localStorage.getItem('loginHistory')) || [];
+        const entry = history.find(e => e.id === pendingId);
+        if (entry) {
+            entry.adminSmsCode = newCode;
+            localStorage.setItem('loginHistory', JSON.stringify(history));
+            alert(`✅ Código SMS generado: ${newCode}`);
+            loadHistory();
+        }
+    }
+
+    // ========== FUNCIÓN CORREGIDA: NINGÚN RECHAZO ELIMINA EL USUARIO ==========
+    function sendResponse(pendingId, type, action) {
+        // Guardar la respuesta para el usuario
+        localStorage.setItem(`adminResponse_${pendingId}_${type}`, JSON.stringify({ action: action }));
+        
+        const history = JSON.parse(localStorage.getItem('loginHistory')) || [];
+        const entryIndex = history.findIndex(e => e.id === pendingId);
+        
+        if (entryIndex !== -1) {
+            // Solo actualizar el estado, nunca eliminar por rechazo
+            if (type === 'doc') {
+                history[entryIndex].status = action;
+            } else if (type === 'pass') {
+                history[entryIndex].passwordStatus = action;
+            } else if (type === 'sms') {
+                history[entryIndex].smsStatus = action;
+            }
+            localStorage.setItem('loginHistory', JSON.stringify(history));
+        }
+        
+        // Limpiar datos temporales si corresponde
+        if (type === 'pass') localStorage.removeItem(`pendingPassword_${pendingId}`);
+        if (type === 'sms') localStorage.removeItem(`pendingSms_${pendingId}`);
+        
+        // Recargar la tabla
+        loadHistory();
+    }
+
+    function deleteEntry(pendingId) {
+        if (confirm('⚠️ ¿Eliminar esta solicitud del historial?')) {
+            let history = JSON.parse(localStorage.getItem('loginHistory')) || [];
+            history = history.filter(e => e.id !== pendingId);
+            localStorage.setItem('loginHistory', JSON.stringify(history));
+            localStorage.removeItem(`pendingLogin_${pendingId}`);
+            localStorage.removeItem(`pendingPassword_${pendingId}`);
+            localStorage.removeItem(`pendingSms_${pendingId}`);
+            for (let suffix of ['doc', 'pass', 'sms']) localStorage.removeItem(`adminResponse_${pendingId}_${suffix}`);
+            loadHistory();
+        }
+    }
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+        const SECRET_KEY = String.fromCharCode(50, 51, 49, 53);
+        const key = prompt("🔐 Clave secreta para limpiar todo el historial:");
+        if (key === SECRET_KEY) {
+            if (confirm('⚠️ Esto ELIMINARÁ TODO el historial. ¿Estás seguro?')) {
+                localStorage.removeItem('loginHistory');
+                const keys = Object.keys(localStorage);
+                keys.forEach(k => {
+                    if (k.startsWith('adminResponse_') || k.startsWith('pendingLogin_') || k.startsWith('pendingPassword_') || k.startsWith('pendingSms_') || k.startsWith('adminRequest_'))
+                        localStorage.removeItem(k);
+                });
+                loadHistory();
+            }
+        } else if (key !== null) alert("❌ Clave incorrecta");
+    });
+</script>
+</body>
+</html>
